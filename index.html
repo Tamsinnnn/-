@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小草购物商城</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body {
+    background: #f7f7f7;
+    position: relative;
+}
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 20px;
+}
+.home-title {
+    font-size: 26px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 10px;
+}
+.btn {
+    padding: 16px 40px;
+    border-radius: 16px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    width: 220px;
+    transition: 0.2s;
+}
+.btn:hover{
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+.btn-client {
+    background: #222;
+    color: #fff;
+}
+.btn-admin {
+    background: #555;
+    color: #fff;
+}
+.page {
+    display: none;
+    padding: 20px;
+}
+.back {
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.login-box{
+    max-width:400px;
+    margin:120px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+}
+.login-box input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #eee;
+    border-radius:12px;
+    margin-bottom:15px;
+    font-size:15px;
+}
+.login-box button{
+    width:100%;
+    padding:13px;
+    background:#222;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* 客户端样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #222;
+}
+.goods-item {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.goods-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #f1f1f1;
+    margin-right: 14px;
+}
+.info {
+    flex: 1;
+}
+.name {
+    font-size: 16px;
+    color: #222;
+    margin-bottom: 4px;
+}
+.price {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.stock {
+    font-size: 12px;
+    color: #999;
+}
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.btn-qty {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f1f1;
+    cursor: pointer;
+}
+.total-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin: 30px 0;
+    font-size: 18px;
+}
+.total-price {
+    color: #222;
+    font-weight: bold;
+    font-size: 20px;
+}
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #eaeaea;
+    margin-bottom: 10px;
+    background: #fff;
+}
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-bottom:10px;
+}
+#orderResult {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+.pay-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+.modal-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    max-width:340px;
+}
+.modal-box img {
+    width: 220px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+.pay-btn-group{
+    margin-top:15px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+.pay-btn{
+    padding:9px 16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+.confirm-pay{
+    background:#0969da;
+    color:#fff;
+}
+.close-pay{
+    background:#999;
+    color:#fff;
+}
+.upload-hidden{
+    display:none;
+}
+.myorder-box{
+    background:#fff;
+    padding:20px;
+    border-radius:16px;
+    margin:20px 0;
+}
+.myorder-item{
+    border-bottom:1px solid #eee;
+    padding:10px 0;
+}
+
+/* 商家端样式 */
+.box {
+    max-width: 950px;
+    margin: 0 auto;
+}
+.top-bar {
+    background: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.add-bar {
+    background: #fff;
+    padding: 14px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.pre-pay {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #f1f1f1;
+}
+.item {
+    background: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: #f1f1f1;
+}
+.item input {
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+.item-btn {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+.upload { background: #f1f1f1; }
+.save { background: #222; color: #fff; }
+.del { background: #d32f2f; color: #fff; }
+.add { background: #222; color: #fff; }
+.file { display: none; }
+.order-admin-box{
+    background:#fff;
+    padding:20px;
+    border-radius:16px;
+    margin:20px 0;
+}
+.order-admin-item{
+    border-bottom:1px solid #eee;
+    padding:12px 0;
+}
+.proof-img{
+    max-width:180px;
+    margin-top:8px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+/* 彩带特效 */
+.celebration{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    pointer-events:none;
+    z-index:9999;
+}
+.text-success{
+    position:fixed;
+    top:40%;left:50%;
+    transform:translate(-50%,-50%);
+    font-size:32px;
+    color:#22c55e;
+    font-weight:bold;
+    z-index:99999;
+    text-shadow:0 0 10px rgba(34,197,94,0.5);
+}
+.stat-bar{
+    background:#fff;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    display:flex;
+    gap:20px;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<!-- 首页选择 -->
+<div class="home" id="home">
+    <div class="home-title">欢迎来到小草购物商城</div>
+    <button class="btn btn-client" onclick="openClient()">进入客户端</button>
+    <button class="btn btn-admin" onclick="showLogin()">进入商家端</button>
+</div>
+
+<!--商家密码登录页-->
+<div id="loginPage" class="page">
+    <button class="back" onclick="goBack()">返回首页</button>
+    <div class="login-box">
+        <input type="password" id="pwd" placeholder="请输入商家密码">
+        <button onclick="checkPwd()">确认登录</button>
+    </div>
+</div>
+
+<!-- 客户端 -->
+<div class="page" id="clientPage">
+    <button class="back" onclick="goBack()">返回首页</button>
+    <div class="container">
+        <div class="header"><h1>商城</h1></div>
+        <div id="goodsList"></div>
+        <div class="total-section">合计：<span class="total-price" id="total">0</span> 元</div>
+        <input class="form-input" id="name" placeholder="收货人姓名">
+        <input class="form-input" id="tel" placeholder="联系电话">
+        <input class="form-input" id="addr" placeholder="详细收货地址">
+        <button class="submit-btn" onclick="submitOrder()">提交订单</button>
+
+        <!-- 我的订单 -->
+        <div class="myorder-box">
+            <h3>我的历史订单</h3>
+            <div id="myOrderList"></div>
+        </div>
+    </div>
+
+    <!-- 付款弹窗 -->
+    <div class="pay-modal" id="payModal">
+        <div class="modal-box">
+            <h3>请扫码完成付款</h3>
+            <img id="payCodeImg">
+            <p>应付：<span id="payMoney"></span> 元</p>
+            <div class="pay-btn-group">
+                <button class="pay-btn confirm-pay" onclick="clickUploadProof()">我已付款</button>
+                <button class="pay-btn close-pay" onclick="closePayModal()">关闭</button>
+            </div>
+            <input type="file" id="proofFile" accept="image/*" class="upload-hidden" onchange="savePayProof(event)">
+        </div>
+    </div>
+</div>
+
+<!-- 商家端 -->
+<div class="page" id="adminPage">
+    <button class="back" onclick="goBack()">返回首页</button>
+    <div class="box">
+        <div class="top-bar">
+            <span>收款码：</span>
+            <input type="file" id="payCodeFile" accept="image/*" style="display:none">
+            <button class="item-btn upload" onclick="document.getElementById('payCodeFile').click()">上传收款码</button>
+            <img class="pre-pay" id="payPreview">
+        </div>
+
+        <!-- 商家统计 -->
+        <div class="stat-bar" id="statBar"></div>
+
+        <div class="add-bar">
+            <button class="item-btn add" onclick="addNewGoods()">新增商品</button>
+        </div>
+        <div id="adminList"></div>
+
+        <!-- 全部订单 -->
+        <div class="order-admin-box">
+            <h3>全部用户订单</h3>
+            <div id="allOrderList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 基础配置
+const defaultGoods = [{name:"默认商品",price:19.9,stock:50,img:""}];
+let goods = JSON.parse(localStorage.getItem("goods")) || defaultGoods;
+const ADMIN_PWD = "020573";
+let tempNowOrder = null;
+
+// 购物车
+function getCart(){
+    let cart = JSON.parse(localStorage.getItem("shopCart"));
+    if(!cart || cart.length !== goods.length) cart = Array(goods.length).fill(0);
+    return cart;
+}
+function saveCart(arr){ localStorage.setItem("shopCart",JSON.stringify(arr)); }
+let counts = getCart();
+
+// 订单存储
+function getMyOrder(){ return JSON.parse(localStorage.getItem("userSelfOrder")) || []; }
+function saveMyOrder(list){ localStorage.setItem("userSelfOrder",JSON.stringify(list)); }
+function getGlobalAllOrder(){ return JSON.parse(localStorage.getItem("globalAllOrder")) || []; }
+function saveGlobalAllOrder(list){ localStorage.setItem("globalAllOrder",JSON.stringify(list)); }
+
+// 页面
+function goBack(){
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById("home").style.display="flex";
+}
+function openClient(){
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById("clientPage").style.display="block";
+    renderClient(); renderUserOrder();
+}
+function showLogin(){
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById("loginPage").style.display="block";
+}
+function checkPwd(){
+    if(document.getElementById("pwd").value.trim()===ADMIN_PWD){
+        document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+        document.getElementById("adminPage").style.display="block";
+        renderAdmin(); renderAdminAllOrder(); showStat();
+    }else{ alert("密码错误"); openClient(); }
+}
+
+// 客户端
+function renderClient(){
+    let html = "";
+    for(let i=0;i<goods.length;i++){
+        const img = goods[i].img || "https://via.placeholder.com/70?text=ITEM";
+        html += `
+        <div class="goods-item">
+            <img class="goods-img" src="${img}">
+            <div class="info">
+                <div class="name">${goods[i].name}</div>
+                <div class="price">¥ ${goods[i].price}</div>
+                <div class="stock">库存 ${goods[i].stock}</div>
+            </div>
+            <div class="quantity">
+                <button class="btn-qty" onclick="change(${i},-1)">-</button>
+                <span>${counts[i]}</span>
+                <button class="btn-qty" onclick="change(${i},1)">+</button>
+            </div>
+        </div>`;
+    }
+    document.getElementById("goodsList").innerHTML = html;
+    calcTotal();
+}
+
+function change(i,n){
+    counts[i] += n;
+    if(counts[i]<0) counts[i]=0;
+    if(counts[i]>goods[i].stock) counts[i]=goods[i].stock;
+    saveCart(counts); renderClient();
+}
+
+function calcTotal(){
+    let t=0;
+    for(let i=0;i<goods.length;i++) t+=goods[i].price*counts[i];
+    document.getElementById("total").innerText=t;
+}
+
+// 下单
+function submitOrder(){
+    const n=document.getElementById("name").value.trim();
+    const t=document.getElementById("tel").value.trim();
+    const a=document.getElementById("addr").value.trim();
+    const total=document.getElementById("total").innerText;
+    if(!n||!t||!a){ alert("请填写完整信息"); return; }
+
+    let goodsStr="";
+    for(let i=0;i<goods.length;i++){
+        if(counts[i]>0) goodsStr+=`${goods[i].name}×${counts[i]} `;
+    }
+    if(!goodsStr){ alert("请选择商品"); return; }
+
+    const order={name:n,tel:t,addr:a,goodsStr,total,time:new Date().toLocaleString(),proofImg:""};
+    tempNowOrder=order;
+
+    let my=getMyOrder(); my.push(order); saveMyOrder(my);
+    let all=getGlobalAllOrder(); all.push(order); saveGlobalAllOrder(all);
+
+    // 清空购物车
+    counts=Array(goods.length).fill(0); saveCart(counts); renderClient();
+
+    document.getElementById("payCodeImg").src=localStorage.getItem("payCode")||"";
+    document.getElementById("payMoney").innerText=total;
+    document.getElementById("payModal").style.display="flex";
+    renderUserOrder();
+}
+
+// 付款凭证
+function clickUploadProof(){ document.getElementById("proofFile").click(); }
+function savePayProof(e){
+    const f=e.target.files[0];
+    if(!f||!tempNowOrder) return;
+    const r=new FileReader();
+    r.onload=res=>{
+        const img=res.target.result;
+        tempNowOrder.proofImg=img;
+
+        let my=getMyOrder(); my[my.length-1].proofImg=img; saveMyOrder(my);
+        let all=getGlobalAllOrder(); all[all.length-1].proofImg=img; saveGlobalAllOrder(all);
+
+        closePayModal();
+        showThanks();
+        renderUserOrder(); renderAdminAllOrder(); showStat();
+    };
+    r.readAsDataURL(f);
+}
+
+// 感谢特效
+function showThanks(){
+    const t=document.createElement("div");
+    t.className="text-success";
+    t.innerText="感谢下次光临";
+    document.body.appendChild(t);
+
+    const c=document.createElement("div");
+    c.className="celebration";
+    document.body.appendChild(c);
+
+    setTimeout(()=>{t.remove();c.remove();},2500);
+}
+
+// 我的订单
+function renderUserOrder(){
+    const list=getMyOrder();
+    let h="";
+    if(list.length===0) h="<p>暂无订单</p>";
+    else list.forEach((it,idx)=>{
+        h+=`
+        <div class="myorder-item">
+            <p>订单${idx+1} | ${it.time}</p>
+            <p>${it.name} ${it.tel}</p>
+            <p>${it.goodsStr}</p>
+            <p>¥${it.total}</p>
+            <p style="color:${it.proofImg?"green":"red"}">
+                ${it.proofImg?"✅ 已上传凭证":"❌ 未上传"}
+            </p>
+        </div>`;
+    });
+    document.getElementById("myOrderList").innerHTML=h;
+}
+
+function closePayModal(){
+    document.getElementById("payModal").style.display="none";
+    tempNowOrder=null;
+}
+
+// 商家订单
+function renderAdminAllOrder(){
+    const list=getGlobalAllOrder();
+    let h="";
+    if(list.length===0) h="<p>暂无订单</p>";
+    else list.forEach((it,idx)=>{
+        h+=`
+        <div class="order-admin-item">
+            <p>订单${idx+1} | ${it.time}</p>
+            <p>${it.name} | ${it.tel} | ${it.addr}</p>
+            <p>${it.goodsStr}</p>
+            <p>金额：¥${it.total}</p>
+            <p style="color:${it.proofImg?"green":"red"}">
+                ${it.proofImg?"✅ 客户已付款":"❌ 未付款"}
+            </p>
+            ${it.proofImg?`<img class="proof-img" src="${it.proofImg}">`:""}
+        </div>`;
+    });
+    document.getElementById("allOrderList").innerHTML=h;
+}
+
+// 商家统计
+function showStat(){
+    const all=getGlobalAllOrder();
+    const total=all.reduce((sum,it)=>sum+Number(it.total),0);
+    const paid=all.filter(it=>it.proofImg).length;
+    document.getElementById("statBar").innerHTML=`
+        总订单：${all.length} 单 | 已付款：${paid} 单 | 总收入：¥${total.toFixed(2)}
+    `;
+}
+
+// 商家商品
+let modifyLog=[];
+document.getElementById("payPreview").src=localStorage.getItem("payCode")||"";
+document.getElementById("payCodeFile").onchange=e=>{
+    const f=e.target.files[0];
+    if(!f)return;
+    const r=new FileReader();
+    r.onload=res=>{
+        localStorage.setItem("payCode",res.target.result);
+        document.getElementById("payPreview").src=res.target.result;
+    };
+    r.readAsDataURL(f);
+};
+
+function renderAdmin(){
+    let html="";
+    for(let i=0;i<goods.length;i++){
+        html+=`
+        <div class="item">
+            <img class="item-img" src="${goods[i].img||"https://via.placeholder.com/60?text=IMG"}">
+            <input value="${goods[i].name}" oninput="edit(${i},'name',this.value)">
+            <input value="${goods[i].price}" oninput="edit(${i},'price',this.value)">
+            <input value="${goods[i].stock}" oninput="edit(${i},'stock',this.value)">
+            <input type="file" class="file" id="f${i}" onchange="upImg(${i})">
+            <button class="item-btn upload" onclick="document.getElementById('f${i}').click()">图</button>
+            <button class="item-btn del" onclick="del(${i})">删</button>
+        </div>`;
+    }
+    document.getElementById("adminList").innerHTML=html;
+    save();
+}
+
+function edit(i,k,v){
+    if(k==="name")goods[i].name=v;
+    if(k==="price")goods[i].price=Number(v);
+    if(k==="stock")goods[i].stock=Number(v);
+    save();
+}
+function upImg(i){
+    const f=document.getElementById(`f${i}`).files[0];
+    if(!f)return;
+    const r=new FileReader();
+    r.onload=res=>{goods[i].img=res.target.result;save();};
+    r.readAsDataURL(f);
+}
+function addNewGoods(){
+    goods.push({name:"新品",price:9.9,stock:30,img:""});
+    renderAdmin();
+}
+function del(i){
+    if(goods.length<=1){alert("至少保留1个");return;}
+    if(!confirm("确定删除？"))return;
+    goods.splice(i,1);
+    renderAdmin();
+}
+function save(){
+    localStorage.setItem("goods",JSON.stringify(goods));
+}
+</script>
+</body>
+</html>
